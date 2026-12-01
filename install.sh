@@ -16,6 +16,7 @@
 
 DIR=$(cd "$(dirname "$0")" && pwd)
 BIN=/usr/bin/nordvpn-rotate.sh
+FILT=/usr/bin/nordvpn-cities.sh
 CONF=/etc/nordvpn-rotate.conf
 DASH=/www/cgi-bin/rotator
 CRONTAB=/etc/crontabs/root
@@ -52,6 +53,7 @@ fi
 sed -i 's/\r$//' "$DIR/nordvpn-rotate.sh" "$DIR/nordvpn-rotate.conf" "$DIR/rotator-dashboard.cgi" 2>/dev/null
 
 cp "$DIR/nordvpn-rotate.sh" "$BIN" || { echo "FAILED to copy the engine to $BIN — nothing armed, fix and re-run"; exit 1; }
+cp "$DIR/nordvpn-cities.sh" "$FILT" || { echo "FAILED to copy the filter to $FILT — can't find assigned cities, fix and re-run"; exit 1; }
 chmod 755 "$BIN"
 
 # status page + controls (optional file — older uploads simply skip it)
